@@ -2,10 +2,20 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { center, diagramSize, gesture, origin, padding, zoomLimits, zoomScroll } from '../src/diagrams/geometry.mjs';
 import { connectControls } from '../src/diagrams/controls.mjs';
+import { labelYears } from '../src/diagrams/viewer.mjs';
 
 const wide = { width: 1400, height: 280 };
 const mobile = { width: 390, height: 720 };
 const desktop = { width: 1600, height: 900 };
+
+test('only consecutive year labels collapse, independently on each timeline axis', () => {
+	const ticks = ['2027', '2027', '2028', 'Jan', 'Jan', '2027'].map(textContent => ({
+		textContent, setAttribute(key, value) { this[key] = value; },
+	}));
+	const second = { textContent: '2027' };
+	labelYears({ querySelectorAll: () => [{ querySelectorAll: () => ticks }, { querySelectorAll: () => [second] }] });
+	assert.deepEqual(ticks.filter(tick => tick.visibility === 'hidden'), [ticks[1]]);
+});
 
 test('only measurable SVGs get controls, including Gantt charts with negative viewBox origins', () => {
 	const svg = (width, height) => ({ viewBox: { baseVal: { x: -18, y: -3, width, height } } });

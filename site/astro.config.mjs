@@ -68,7 +68,11 @@ const sidebar = readdirSync(docsDir, { withFileTypes: true })
 export default defineConfig({
 	integrations: [
 		// ```mermaid code blocks render as diagrams (client-side); must come before Starlight.
-		mermaid({ autoTheme: true }),
+		mermaid({
+			autoTheme: true,
+			// Lay out timeline labels before scaling the SVG down to the article width.
+			mermaidConfig: { gantt: { useWidth: 1440, leftPadding: 136, barHeight: 28, fontSize: 14, sectionFontSize: 14 } },
+		}),
 		starlight({
 			title: 'GlitchOps',
 			description: 'Cloud architecture, platform engineering and operations wiki.',

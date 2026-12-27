@@ -1,6 +1,18 @@
 import { diagramSize } from './geometry.mjs';
 import { connectControls } from './controls.mjs';
 
+// A year-only axis can repeat the same year at every quarter. Keep the grid lines.
+export function labelYears(svg) {
+	for (const axis of svg.querySelectorAll('.grid')) {
+		let previous;
+		for (const tick of axis.querySelectorAll('.tick text')) {
+			const label = tick.textContent.trim();
+			if (/^\d{4}$/.test(label) && label === previous) tick.setAttribute('visibility', 'hidden');
+			previous = label;
+		}
+	}
+}
+
 function heading(pre) {
 	const article = pre.closest('.sl-markdown-content');
 	let title = '';
@@ -63,7 +75,9 @@ export function enhanceDiagrams(dialog) {
 				if (card.isConnected && !active) card.replaceWith(pre);
 				return;
 			}
-			const kind = svg.matches('.gantt, [aria-roledescription="gantt"]') ? 'Gantt chart' :
+			const gantt = svg.matches('.gantt, [aria-roledescription="gantt"]');
+			if (gantt) labelYears(svg);
+			const kind = gantt ? 'Gantt chart' :
 				svg.classList.contains('flowchart') ? 'Flowchart' : 'Diagram';
 			bar.querySelector('[data-kind]').textContent = kind;
 			if (!svg.hasAttribute('aria-label') && !svg.hasAttribute('aria-labelledby')) {
