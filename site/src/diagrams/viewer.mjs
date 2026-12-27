@@ -63,7 +63,7 @@ export function enhanceDiagrams(dialog) {
 				if (card.isConnected && !active) card.replaceWith(pre);
 				return;
 			}
-			const kind = svg.classList.contains('gantt') ? 'Gantt chart' :
+			const kind = svg.matches('.gantt, [aria-roledescription="gantt"]') ? 'Gantt chart' :
 				svg.classList.contains('flowchart') ? 'Flowchart' : 'Diagram';
 			bar.querySelector('[data-kind]').textContent = kind;
 			if (!svg.hasAttribute('aria-label') && !svg.hasAttribute('aria-labelledby')) {
