@@ -1,0 +1,25 @@
+---
+import PageTitle from '@astrojs/starlight/components/PageTitle.astro';
+import { navigation } from '../discovery/navigation.mjs';
+import Bookmark from './Bookmark.astro';
+
+const { sidebar, hasSidebar, siteTitleHref } = Astro.locals.starlightRoute;
+const page = hasSidebar && navigation(sidebar).find(item => item.current);
+---
+
+{page && (
+	<div class="ops-context" data-pagefind-ignore>
+		<nav aria-label="Breadcrumb">
+			<ol>
+				<li><a href={siteTitleHref}>Home</a></li>
+				{page.parents.map(parent => (
+					<li>{parent.href ? <a href={parent.href}>{parent.label}</a> : <span>{parent.label}</span>}</li>
+				))}
+			</ol>
+		</nav>
+		<button type="button" class="ops-save" aria-label="Save page" aria-pressed="false" hidden>
+			<Bookmark /><span>Save</span>
+		</button>
+	</div>
+)}
+<PageTitle><slot /></PageTitle>

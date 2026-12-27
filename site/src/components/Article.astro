@@ -1,13 +1,28 @@
 ---
 import MarkdownContent from '@astrojs/starlight/components/MarkdownContent.astro';
+import { navigation, relatedPages } from '../discovery/navigation.mjs';
 
-const { entry, hasSidebar } = Astro.locals.starlightRoute;
+const { entry, hasSidebar, sidebar, pagination } = Astro.locals.starlightRoute;
+const related = hasSidebar ? relatedPages(navigation(sidebar), entry.body, pagination) : [];
 const index = /(?:^|[/\\])index\.mdx?$/.test(entry.filePath ?? '');
 ---
 
 {hasSidebar ? (
 	<div class="ops-article" data-index={index ? '' : undefined}>
 		<MarkdownContent><slot /></MarkdownContent>
+		{related.length > 0 && (
+			<nav class="ops-related" aria-label="Related articles" data-pagefind-ignore>
+				<strong>Related articles</strong>
+				<ul>
+					{related.map(page => (
+						<li><a href={page.href}>
+							{page.section && <small>{page.section}</small>}
+							<span>{page.title}</span>
+						</a></li>
+					))}
+				</ul>
+			</nav>
+		)}
 	</div>
 ) : (
 	<MarkdownContent><slot /></MarkdownContent>

@@ -1,0 +1,10 @@
+---
+import Sidebar from '@astrojs/starlight/components/Sidebar.astro';
+---
+
+<div class="ops-filter" data-pagefind-ignore hidden>
+	<input type="search" aria-label="Filter pages" placeholder="Filter pages by title or topic" autocomplete="off" />
+	<span class="sr-only" role="status"></span>
+	<div class="ops-matches" hidden></div>
+</div>
+<Sidebar><slot /></Sidebar>
