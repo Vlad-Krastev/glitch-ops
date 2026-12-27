@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" fill="none" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="glass" x2=".8" y2="1">
+      <stop stop-color="#1b4559"/><stop offset="1" stop-color="#0b1c36"/>
+    </linearGradient>
+    <linearGradient id="top" x1="0" x2="1" y2=".6">
+      <stop stop-color="#25b6af"/><stop offset=".55" stop-color="#117780"/><stop offset="1" stop-color="#123a5a"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#4781ff"/><stop offset=".48" stop-color="#75ffff"/><stop offset="1" stop-color="#27caba"/>
+    </linearGradient>
+    <linearGradient id="face">
+      <stop stop-color="#216483"/><stop offset=".496" stop-color="#123b61"/><stop offset=".5" stop-color="#091a32"/><stop offset="1" stop-color="#123452"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#28f1d3" stop-opacity=".48"/><stop offset="1" stop-color="#108dfc" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="56" height="32" patternUnits="userSpaceOnUse">
+      <path d="M0 0 56 32M0 32 56 0" stroke="#5888b4" stroke-width=".65"/>
+    </pattern>
+    <radialGradient id="fade">
+      <stop offset=".3" stop-color="white"/><stop offset="1"/>
+    </radialGradient>
+    <mask id="floor"><ellipse cx="280" cy="181" rx="280" ry="155" fill="url(#fade)"/></mask>
+    <filter id="light" x="-60%" y="-90%" width="220%" height="280%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <path id="plate" d="m0-60 102 56q7 4 0 8L6 58q-6 3-12 0l-96-54q-7-4 0-8L-6-58q3-2 6-2Z"/>
+    <g id="server">
+      <path d="M-105 0v19q0 3 4 5l95 53q6 4 12 0l95-53q4-2 4-5V0" fill="url(#face)" stroke="#508ed5"/>
+      <use href="#plate" fill="url(#glass)" stroke="url(#edge)" stroke-width="1.5"/>
+      <path d="m-92 17 4 2m4 2.5 4 2m4 2.5 4 2" stroke="#8fffea" stroke-width="3" stroke-linecap="round"/>
+      <path d="m20 58 68-38" stroke="#295873" stroke-width="5"/>
+      <path d="m20 58 23-13" stroke="#39dec2" stroke-width="3"/>
+    </g>
+    <g id="node">
+      <path d="M-23 0v9L0 22 23 9V0" fill="url(#face)" stroke="#4285c7"/>
+      <path d="M-23 0 0-13 23 0 0 13Z" stroke="#71def1" fill="url(#glass)"/>
+      <path d="M-11 0 0-6 11 0 0 6Z" fill="#40f1cd"/>
+      <path d="M0-5v-37" stroke="#0ac9ae" stroke-dasharray="2 4"/>
+      <circle cy="-44" r="4" fill="#40e7ce" stroke="#acffeb"/>
+    </g>
+  </defs>
+  <path mask="url(#floor)" fill="url(#grid)" opacity=".55" d="M0 0h560v330H0z"/>
+  <ellipse cx="280" cy="178" rx="210" ry="144" fill="url(#halo)" opacity=".6"/>
+  <g stroke="#4390d1" stroke-width="1.4">
+    <path d="m61 172 110 63 51-29M130 266l76-43M452 121l-63-36-46 26M382 195l74 42 46-26"/>
+    <path d="m60 136 92-53 61 34m139 107 81 46M378 183l64-36 59 34" stroke="#30cbb7"/>
+    <path d="M130 266v-53m322-92V67M171 235v-24m262 59v-36" stroke-dasharray="3 4"/>
+  </g>
+  <g fill="#659aff">
+    <circle cx="130" cy="212" r="3"/><circle cx="452" cy="67" r="3"/><circle cx="502" cy="211" r="3"/>
+    <circle cx="60" cy="136" r="3"/><circle cx="433" cy="234" r="3"/><circle cx="171" cy="211" r="3"/>
+  </g>
+  <use href="#node" x="96" y="192"/><use href="#node" x="444" y="230"/>
+  <use href="#node" x="435" y="151"/><use href="#node" x="152" y="83"/>
+  <g transform="translate(280 202)">
+    <use href="#plate" transform="translate(0 26) scale(1.19)" stroke="#448bea" stroke-dasharray="5 6"/>
+    <use href="#server"/>
+    <use href="#plate" y="-10" fill="#0862eb" filter="url(#light)"/>
+    <use href="#server" y="-46"/>
+    <use href="#plate" y="-54" fill="#0afbc6" filter="url(#light)"/>
+    <use href="#server" y="-92"/>
+    <use href="#plate" y="-92" fill="url(#top)" stroke="#7cf9df" stroke-width="2"/>
+    <use href="#plate" transform="translate(0 -92) scale(.85)" stroke="#74f6e2" opacity=".65"/>
+    <g transform="matrix(1 .55 -1 .55 0 -92)" stroke="#cafff2" stroke-width="6" stroke-linecap="round">
+      <path d="m-24-14 15 14-15 14m22 0h25"/>
+    </g>
+  </g>
+</svg>

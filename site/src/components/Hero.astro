@@ -1,0 +1,36 @@
+---
+import DefaultHero from '@astrojs/starlight/components/Hero.astro';
+import TopicCard from './TopicCard.astro';
+
+const { id, entry } = Astro.locals.starlightRoute;
+const { hero, title, directory } = entry.data;
+---
+
+{id === '' && hero && directory ? (
+	<div class="ops-home">
+		<div class="ops-hero">
+			<div class="ops-intro">
+				<span class="ops-label">{directory.label}</span>
+				<h1 id="_top">{hero.title ?? title}</h1>
+				<p>{hero.tagline}</p>
+				<div class="ops-actions">
+					{hero.actions?.map(({ link, text }) => (
+						<a href={link}>{text}<span aria-hidden="true">→</span></a>
+					))}
+				</div>
+			</div>
+		</div>
+		<nav class="ops-directory" aria-label={directory.navigationLabel}>
+			{directory.groups.map(({ heading, topics }) => (
+				<section>
+					<h2>{heading}</h2>
+					<div class="ops-topics">
+						{topics.map((topic) => <TopicCard {...topic} />)}
+					</div>
+				</section>
+			))}
+		</nav>
+	</div>
+) : (
+	<DefaultHero><slot /></DefaultHero>
+)}

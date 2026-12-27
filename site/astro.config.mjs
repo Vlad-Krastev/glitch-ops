@@ -26,7 +26,7 @@ const label = (name) =>
 
 // Minimal frontmatter read: title and sidebar.order are all the sidebar needs.
 function frontmatter(file) {
-	const head = readFileSync(file, 'utf8').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
+	const head = readFileSync(file, 'utf8').match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
 	const title = head.match(/^title:\s*(.+)$/m)?.[1].trim().replace(/^["']|["']$/g, '');
 	const order = Number(head.match(/^\s+order:\s*(-?\d+)\s*$/m)?.[1] ?? Infinity);
 	return { title, order };
@@ -71,7 +71,9 @@ export default defineConfig({
 		mermaid({ autoTheme: true }),
 		starlight({
 			title: 'GlitchOps',
-			description: 'GlitchLZ design, GCP reference, Terraform and runbooks.',
+			description: 'Cloud architecture, platform engineering and operations wiki.',
+			customCss: ['./src/styles/wiki.css', './src/styles/home.css'],
+			components: { Hero: './src/components/Hero.astro' },
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/Vlad-Krastev/glitch-ops' }],
 			sidebar,
 			plugins: [
