@@ -72,7 +72,7 @@
 	border-radius: .7rem;
 }
 .ops-related a:hover { border-color: var(--ops-accent); }
-.ops-related a span::after { content: " →" / ""; color: var(--sl-color-text-accent); }
+.ops-related a span::after { content: "\00a0→" / ""; color: var(--sl-color-text-accent); }
 :is(.ops-related, .ops-pick-list, .ops-matches) a {
 	font: 600 .965rem/1.4 var(--sl-font);
 	text-decoration: none;
@@ -149,7 +149,7 @@ site-search .pagefind-ui__result-link[data-section]::before { content: attr(data
 .ops-filter { display: none; }
 @media (width < 50rem) {
 	.ops-library span { display: none; }
-	.ops-library:not([hidden]) { min-width: 2.5rem; padding-inline: 0; margin-inline-start: .25rem; }
+	.ops-library:not([hidden]) { min-width: 2.75rem; min-height: 2.75rem; padding-inline: 0; margin-inline-start: .25rem; }
 	.ops-save:not([hidden]) { min-height: 2.75rem; padding-inline: .6rem; }
 	.ops-filter:not([hidden]) { display: block; }
 	.ops-filter input {

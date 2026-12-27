@@ -87,7 +87,12 @@ test('controls start at natural size, refit on resize, honor browser shortcuts a
 		querySelector() { return { style: { setProperty() {} } }; },
 	});
 	const output = {};
-	const controls = { '.ops-canvas': canvas, output, '.ops-zoom': new EventTarget() };
+	const zoomIn = {};
+	const zoomOut = {};
+	const controls = {
+		'.ops-canvas': canvas, output, '.ops-zoom': new EventTarget(),
+		'[data-zoom=in]': zoomIn, '[data-zoom=out]': zoomOut,
+	};
 	dialog.querySelector = selector => controls[selector] ?? {};
 	const key = (key, ctrlKey = false) => dialog.dispatchEvent(
 		Object.assign(new Event('keydown', { cancelable: true }), { key, ctrlKey }));
@@ -97,16 +102,24 @@ test('controls start at natural size, refit on resize, honor browser shortcuts a
 	assert.equal(canvas.scrollLeft, 48);
 	key('0');
 	assert.equal(output.value, '25%');
+	assert.equal(zoomOut.ariaDisabled, 'true');
+	assert.equal(zoomOut.disabled, undefined);
+	key('-'); // A disabled command must not cancel Fit on the next resize.
 	canvas.clientWidth = 740;
 	resize();
 	assert.equal(output.value, '50%');
 	key('1');
+	assert.equal(zoomOut.ariaDisabled, 'false');
+	assert.equal(key('k', true), false);
 	assert.equal(key('+', true), true);
 	assert.equal(output.value, '100%');
 	for (let i = 0; i < 10; i++) key('+');
 	assert.equal(output.value, '400%');
+	assert.equal(zoomIn.ariaDisabled, 'true');
+	assert.equal(zoomIn.disabled, undefined);
 	close();
 	assert.equal(resize, null);
+	assert.equal(key('k', true), true);
 	key('-');
 	assert.equal(output.value, '400%');
 });

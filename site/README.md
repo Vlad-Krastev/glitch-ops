@@ -10,7 +10,7 @@ and holds **no pages**: they live in the private `glitch-ops-content` repo and a
 | `pnpm dev` | Sync content, start the dev server on http://localhost:4321 |
 | `pnpm build` | Sync content, build the static site into `dist/` |
 | `pnpm content:sync` | Only sync content (`CONTENT_DIR` overrides `../../glitch-ops-content/docs`) |
-| `node --test test/homepage.test.mjs` | Check homepage sync with isolated sample data |
+| `node --test` | Check homepage sync, reading, discovery and diagram controls with isolated fixtures |
 
 Landing Zone module, decision and lessons-learned pages are generated from the public repos (module READMEs, `project.md`, `errors.md`)
 (`REPOS_DIR`, default: sibling checkouts). Without the content repo the build uses

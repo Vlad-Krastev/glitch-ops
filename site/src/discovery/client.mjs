@@ -59,17 +59,12 @@ function attachSearch(panel, catalog, show, getDefaultMode) {
 	const saved = document.querySelector('.ops-library');
 	if (!dialog || !trigger || !saved) return;
 
-	let openSaved = false;
 	function sync() {
 		if (!dialog.open) return;
 		const container = dialog.querySelector('.search-container');
 		if (!container) return;
 		if (!panel.isConnected) container.append(panel);
 		const input = container.querySelector('.pagefind-ui__search-input');
-		if (openSaved && input) {
-			openSaved = false;
-			if (input.value) container.querySelector('.pagefind-ui__search-clear')?.click();
-		}
 		panel.hidden = Boolean(input?.value.trim());
 		for (const link of container.querySelectorAll('.pagefind-ui__result-link')) {
 			// Pagefind owns the connector on nested section links.
@@ -82,17 +77,23 @@ function attachSearch(panel, catalog, show, getDefaultMode) {
 	const observer = new MutationObserver(sync);
 	observer.observe(dialog, { childList: true, subtree: true, attributes: true, attributeFilter: ['open', 'href'] });
 	dialog.addEventListener('input', sync);
-	dialog.addEventListener('close', () => {
-		if (openSaved) openSaved = false;
-		show(getDefaultMode());
-	});
+	dialog.addEventListener('close', () => show(getDefaultMode()));
 	saved.addEventListener('click', () => {
 		// Let the outside click finish before Starlight starts listening for dismissal.
 		requestAnimationFrame(() => {
-			openSaved = true;
+			if (dialog.open) return;
 			show('saved');
-			trigger.click();
-			sync();
+			// Starlight focuses the input on open. Keep mobile keyboards out of the saved list.
+			const input = dialog.querySelector('.pagefind-ui__search-input');
+			if (input) input.inert = true;
+			try {
+				trigger.click();
+				if (input?.value) dialog.querySelector('.pagefind-ui__search-clear')?.click();
+				sync();
+				panel.querySelector('[data-mode=saved]').focus();
+			} finally {
+				if (input) input.inert = false;
+			}
 		});
 	});
 	saved.hidden = false;
@@ -148,7 +149,8 @@ export function initDiscovery() {
 				remove.type = 'button';
 				remove.textContent = '×';
 				remove.title = 'Remove bookmark';
-				remove.setAttribute('aria-label', 'Remove ' + page.title + ' from saved pages');
+				const name = page.section ? page.section + ' / ' + page.title : page.title;
+				remove.setAttribute('aria-label', 'Remove ' + name + ' from saved pages');
 				remove.addEventListener('click', () => {
 					const index = Array.from(list.children).indexOf(row);
 					state = library.change('remove', page.href);

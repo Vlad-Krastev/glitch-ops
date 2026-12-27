@@ -1,7 +1,8 @@
 # glitch-ops
 
 **GlitchOps** — the Glitch documentation / ops knowledge base: GCP reference docs (migrated from
-ClickUp), runbooks and landing-zone notes, published as a docs-as-code static site behind IAP.
+ClickUp), runbooks and landing-zone notes. Firebase Hosting routes requests to Cloud Run,
+where the app checks a Firebase Auth session and an email allowlist before serving the static site.
 No task boards — Git is the source of truth for the docs.
 
 ## Environments
@@ -9,7 +10,7 @@ No task boards — Git is the source of truth for the docs.
 | Env | Project | Deployed by | Trigger |
 |---|---|---|---|
 | dev | `glitch-ops-dev` | `deployer@glitch-ops-dev` via WIF, GitHub environment `dev` | merge to `main` (PRs plan dev) |
-| prod | `glitch-ops-prod` | `deployer@glitch-ops-prod` via WIF, GitHub environment `prod` (required reviewer, `main` only) | promotion of the same commit / image |
+| prod | `glitch-ops-prod` | `deployer@glitch-ops-prod` via WIF, GitHub environment `prod` (required reviewer, `main` only) | future gated rebuild from the same app and content commits |
 
 Projects, deployers, WIF bindings, state access and budgets come from the `glitch-lz` project
 factory (`3-projects`). State: `glitch-tfstate-{dev,prod}` prefix `ops/<env>`.
@@ -17,7 +18,7 @@ factory (`3-projects`). State: `glitch-tfstate-{dev,prod}` prefix `ops/<env>`.
 ## Constraints from the landing zone
 
 - CMEK required (Autokey) for Artifact Registry, Cloud Run, Storage, etc.
-- Cloud Run: hard `max_instances`, IAP in front (auth before the container), request-log exclusion.
+- Cloud Run has a configured maximum instance count. Authentication happens inside the container.
 - Build in GitHub Actions; `gcloud run deploy --source` doesn't work (it creates non-CMEK resources).
 - ≤ $10/month budget per project; dev is killed by the budget kill switch at 100 %.
 
