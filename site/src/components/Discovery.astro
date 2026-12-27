@@ -1,0 +1,39 @@
+---
+import Search from '@astrojs/starlight/components/Search.astro';
+import Bookmark from './Bookmark.astro';
+import { navigation } from '../discovery/navigation.mjs';
+
+const { sidebar } = Astro.locals.starlightRoute;
+const pages = navigation(sidebar);
+const catalog = pages.map(({ href, title, section, overview }) => [href, title, section, Number(overview)]);
+---
+
+<Search />
+{pages.length > 0 && (
+	<>
+		<button type="button" class="ops-library" aria-label="Saved pages" aria-haspopup="dialog" title="Saved pages" hidden>
+			<Bookmark /><span>Saved</span>
+		</button>
+		<template id="ops-discovery" data-catalog={JSON.stringify(catalog)}>
+			<section class="ops-picks" aria-label="Quick access" data-pagefind-ignore>
+				<div class="ops-modes" role="group" aria-label="Show pages">
+					<button type="button" data-mode="recent">Recent</button>
+					<button type="button" data-mode="saved">Saved <span></span></button>
+					<button type="button" data-mode="topics">Topics</button>
+				</div>
+				<div class="ops-pick-list"></div>
+				<div class="ops-recents-options">
+					<label><input type="checkbox" /> Remember visits</label>
+					<button type="button" data-clear>Clear recent</button>
+				</div>
+				<p class="ops-storage"></p>
+			</section>
+		</template>
+		<span class="sr-only" role="status" id="ops-notice"></span>
+	</>
+)}
+
+<script>
+	import { initDiscovery } from '../discovery/client.mjs';
+	initDiscovery();
+</script>
