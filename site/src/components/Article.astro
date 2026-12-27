@@ -1,5 +1,6 @@
 ---
 import MarkdownContent from '@astrojs/starlight/components/MarkdownContent.astro';
+import DiagramViewer from './DiagramViewer.astro';
 import { navigation, relatedPages } from '../discovery/navigation.mjs';
 
 const { entry, hasSidebar, sidebar, pagination } = Astro.locals.starlightRoute;
@@ -10,6 +11,7 @@ const index = /(?:^|[/\\])index\.mdx?$/.test(entry.filePath ?? '');
 {hasSidebar ? (
 	<div class="ops-article" data-index={index ? '' : undefined}>
 		<MarkdownContent><slot /></MarkdownContent>
+		{entry.body?.includes('mermaid') && <DiagramViewer />}
 		{related.length > 0 && (
 			<nav class="ops-related" aria-label="Related articles" data-pagefind-ignore>
 				<strong>Related articles</strong>
