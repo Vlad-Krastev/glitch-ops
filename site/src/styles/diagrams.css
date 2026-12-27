@@ -1,0 +1,186 @@
+.ops-diagram, .ops-viewer {
+	--diagram-grid: color-mix(in srgb, var(--sl-color-gray-3) 14%, transparent);
+	--diagram-dots: radial-gradient(var(--diagram-grid) .85px, transparent 1px);
+	box-sizing: border-box;
+}
+.ops-diagram {
+	max-width: 100%;
+	min-width: 0;
+	border: 1px solid var(--ops-line);
+	border-radius: .75rem;
+	background: var(--ops-panel);
+	overflow: hidden;
+}
+.ops-diagram-bar, .ops-diagram-bar > span, .ops-viewer-top, .ops-viewer-bottom, .ops-zoom {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+}
+.ops-diagram-bar, .ops-viewer-top, .ops-viewer-bottom {
+	justify-content: space-between;
+	padding: .3rem .6rem .3rem 1rem;
+	background: var(--ops-panel);
+	color: var(--sl-color-gray-2);
+	font: 500 .875rem/1.45 var(--sl-font);
+}
+.ops-diagram-bar, .ops-viewer-top { border-bottom: 1px solid var(--ops-line); }
+.ops-diagram .ops-diagram-bar *, .ops-diagram > pre.mermaid { margin: 0; }
+.ops-diagram-bar svg, .ops-viewer button svg {
+	display: block;
+	width: 1.15rem;
+	height: 1.15rem;
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1.8;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.ops-diagram-bar > span { color: var(--sl-color-gray-3); }
+.ops-diagram-bar button, .ops-viewer button {
+	box-sizing: border-box;
+	border-radius: .5rem;
+	border: 1px solid transparent;
+	background: transparent;
+	color: var(--sl-color-gray-1);
+	font: 600 .875rem/1.25 var(--sl-font);
+	min-width: 2.75rem;
+	min-height: 2.75rem;
+	padding-inline: .5rem;
+	cursor: pointer;
+}
+.ops-diagram-bar button, .ops-viewer button:not([hidden]) {
+	display: inline-flex;
+	gap: .4rem;
+	align-items: center;
+	justify-content: center;
+}
+.ops-diagram-bar button, .ops-viewer button[data-zoom="fit"] { color: var(--sl-color-text-accent); }
+:is(.ops-diagram-bar, .ops-viewer) button:enabled:is(:hover, :focus-visible, [aria-pressed=true]) {
+	color: var(--sl-color-accent-high);
+	background: var(--sl-color-accent-low);
+	border-color: var(--ops-accent);
+}
+.ops-viewer button:disabled { opacity: .4; cursor: default; }
+.ops-diagram > pre.mermaid, .ops-canvas {
+	background: var(--diagram-dots) center / 18px 18px var(--sl-color-black);
+}
+.ops-diagram > pre.mermaid {
+	padding: 1rem;
+	border: 0;
+	border-radius: 0;
+	cursor: zoom-in;
+}
+.ops-diagram > pre.mermaid > svg {
+	display: block;
+	width: 100%;
+	height: auto;
+	margin-inline: auto;
+}
+
+html:has(.ops-viewer[open]) { overflow: hidden; }
+.ops-viewer {
+	position: fixed;
+	inset: 0;
+	margin: 0;
+	border: 0;
+	padding: 0;
+	width: 100%;
+	height: 100%;
+	height: 100dvh;
+	max-width: none;
+	max-height: none;
+	overflow: hidden;
+	background: var(--sl-color-black);
+	color: var(--sl-color-white);
+}
+.ops-viewer::backdrop { background: var(--sl-color-black); }
+.ops-viewer-frame {
+	display: grid;
+	grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+	width: 100%;
+	height: 100%;
+	background: var(--sl-color-black);
+}
+.ops-viewer-top, .ops-viewer-bottom {
+	padding-inline: max(1rem, env(safe-area-inset-left)) max(1rem, env(safe-area-inset-right));
+}
+.ops-viewer-top { padding-top: max(.35rem, env(safe-area-inset-top)); }
+.ops-viewer-top strong {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	margin-inline-end: auto;
+	font-size: 1rem;
+	color: var(--sl-color-white);
+}
+.ops-canvas {
+	min-height: 0;
+	overflow: auto;
+	overscroll-behavior: contain;
+	touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
+	scrollbar-width: thin;
+	scrollbar-color: var(--sl-color-gray-4) var(--sl-color-black);
+}
+.ops-canvas:focus-visible { outline-offset: -3px; }
+.ops-canvas.can-pan { cursor: grab; }
+.ops-canvas.panning { cursor: grabbing; }
+.ops-surface {
+	box-sizing: border-box;
+	display: grid;
+	place-items: center;
+	min-width: 100%;
+	min-height: 100%;
+	width: max-content;
+	height: max-content;
+}
+.ops-surface > pre.mermaid {
+	width: var(--diagram-width);
+	height: var(--diagram-height);
+	max-width: none;
+	overflow: visible;
+	border: 0;
+	margin: 0;
+	padding: 0;
+	background: transparent;
+}
+.ops-surface > pre.mermaid > svg {
+	display: block;
+	margin: 0;
+	width: 100%;
+	height: 100%;
+	/* Mermaid sets its own maximum width inline. */
+	max-width: none !important;
+}
+.ops-viewer-bottom {
+	border-top: 1px solid var(--ops-line);
+	padding-bottom: max(.35rem, env(safe-area-inset-bottom));
+}
+.ops-zoom {
+	gap: .25rem;
+	font-variant-numeric: tabular-nums;
+}
+.ops-zoom button:is([data-zoom=in], [data-zoom=out]) { font-size: 1.35rem; }
+.ops-zoom output { min-width: 3.25rem; text-align: center; }
+.ops-zoom button[data-zoom=fit] { margin-inline-start: .5rem; }
+@media (width < 46rem), (height < 28rem) {
+	.ops-viewer-bottom { justify-content: center; }
+	#ops-pan-help {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		clip-path: inset(50%);
+		overflow: hidden;
+	}
+	.ops-viewer-top, .ops-viewer-bottom {
+		padding-inline: max(.5rem, env(safe-area-inset-left)) max(.5rem, env(safe-area-inset-right));
+	}
+	.ops-zoom { flex-wrap: wrap; justify-content: center; }
+	.ops-zoom button[data-zoom=fit] { margin-inline-start: 0; }
+}
+@media print {
+	.ops-diagram-bar, .ops-viewer { display: none; }
+	.ops-diagram { border: 0; }
+	.ops-diagram > pre.mermaid { padding: 0; background: none; }
+}
