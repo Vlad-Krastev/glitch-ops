@@ -72,8 +72,12 @@ export default defineConfig({
 		starlight({
 			title: 'GlitchOps',
 			description: 'Cloud architecture, platform engineering and operations wiki.',
-			customCss: ['./src/styles/wiki.css', './src/styles/home.css'],
-			components: { Hero: './src/components/Hero.astro' },
+			customCss: ['./src/styles/wiki.css', './src/styles/home.css', './src/styles/reading.css'],
+			routeMiddleware: './src/outline.ts',
+			components: {
+				Hero: './src/components/Hero.astro',
+				MarkdownContent: './src/components/Article.astro',
+			},
 			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/Vlad-Krastev/glitch-ops' }],
 			sidebar,
 			plugins: [

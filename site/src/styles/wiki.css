@@ -81,7 +81,7 @@ site-search button[data-open-modal] {
 }
 .sidebar-content summary { padding-block: .35rem; }
 h1, h2, h3 { letter-spacing: -.03em; text-wrap: balance; }
-.sl-markdown-content :is(h2,h3) { scroll-margin-top: calc(var(--sl-nav-height) + 1rem); }
+/* Starlight already accounts for both sticky bars in the root scroll padding. */
 .sl-markdown-content a { text-underline-offset: .2em; }
 .sl-markdown-content :is(th,td) {
 	padding: .7rem .85rem;

@@ -1,0 +1,20 @@
+---
+import MarkdownContent from '@astrojs/starlight/components/MarkdownContent.astro';
+
+const { entry, hasSidebar } = Astro.locals.starlightRoute;
+const index = /(?:^|[/\\])index\.mdx?$/.test(entry.filePath ?? '');
+---
+
+{hasSidebar ? (
+	<div class="ops-article" data-index={index ? '' : undefined}>
+		<MarkdownContent><slot /></MarkdownContent>
+	</div>
+) : (
+	<MarkdownContent><slot /></MarkdownContent>
+)}
+
+<script>
+	import { enhanceArticle } from '../reading.mjs';
+
+	document.querySelectorAll('.ops-article').forEach(enhanceArticle);
+</script>
