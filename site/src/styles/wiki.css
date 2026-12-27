@@ -1,0 +1,102 @@
+/* Starlight provides the layout, search dialog, navigation and color-mode switch. */
+:root {
+	--sl-font: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+	--sl-font-mono: "Cascadia Code", Consolas, monospace;
+	--sl-color-white: #f0f5ff;
+	--sl-color-gray-1: #dce5f2;
+	--sl-color-gray-2: #c5d1e1;
+	--sl-color-gray-3: #98a9be;
+	--sl-color-gray-4: #61728a;
+	--sl-color-gray-5: #29374a;
+	--sl-color-gray-6: #131e2f;
+	--sl-color-black: #0a111d;
+	--sl-color-accent-low: #123b3b;
+	--sl-color-accent: #38dec0;
+	--sl-color-accent-high: #86f3db;
+	--sl-color-text-accent: #54dfc5;
+	--sl-color-text-invert: #062320;
+	--ops-panel: #101b2a;
+	--ops-line: #243248;
+	--ops-shadow: #03081344;
+	--ops-glow: #11477847;
+	--ops-accent: #43dfc1;
+}
+
+:root[data-theme='light'] {
+	--sl-color-white: #101e34;
+	--sl-color-gray-1: #203047;
+	--sl-color-gray-2: #354962;
+	--sl-color-gray-3: #4c627c;
+	--sl-color-gray-4: #7489a1;
+	--sl-color-gray-5: #cedae8;
+	--sl-color-gray-6: #e8eff6;
+	--sl-color-gray-7: #f1f5fa;
+	--sl-color-black: #f7fafd;
+	--sl-color-accent-low: #ccf5ec;
+	--sl-color-accent: #007565;
+	--sl-color-accent-high: #075b51;
+	--sl-color-text-accent: #006d62;
+	--sl-color-text-invert: white;
+	--ops-panel: white;
+	--ops-line: #d7e1eb;
+	--ops-shadow: #213d6112;
+	--ops-glow: #90deff47;
+	--ops-accent: #006e60;
+}
+
+:root {
+	--sl-color-bg-nav: var(--ops-panel);
+	--sl-color-bg-sidebar: var(--sl-color-black);
+	--sl-color-hairline: var(--ops-line);
+	--sl-color-hairline-light: var(--ops-line);
+	--sl-content-width: 51rem;
+	--sl-text-body: 1rem;
+	--sl-line-height: 1.7;
+}
+
+.site-title {
+	gap: .6rem;
+	color: var(--sl-color-white);
+	font-weight: 720;
+	font-size: 1.25rem;
+	letter-spacing: -.045em;
+}
+.site-title::before {
+	content: "";
+	width: 1.7rem;
+	height: 1.7rem;
+	background: url('/favicon.svg') center / contain no-repeat;
+}
+.header { border-bottom: 1px solid var(--ops-line); }
+site-search button[data-open-modal] {
+	background: var(--sl-color-black);
+	border: 1px solid var(--ops-line);
+	border-radius: .6rem;
+}
+.sidebar-content a[aria-current='page'] {
+	background: var(--sl-color-accent-low);
+	color: var(--sl-color-accent-high);
+	font-weight: 600;
+	border-radius: .35rem;
+}
+.sidebar-content summary { padding-block: .35rem; }
+h1, h2, h3 { letter-spacing: -.03em; text-wrap: balance; }
+.sl-markdown-content :is(h2,h3) { scroll-margin-top: calc(var(--sl-nav-height) + 1rem); }
+.sl-markdown-content a { text-underline-offset: .2em; }
+.sl-markdown-content :is(th,td) {
+	padding: .7rem .85rem;
+	border-color: var(--ops-line);
+	vertical-align: top;
+}
+.sl-markdown-content th { background: var(--sl-color-gray-6); }
+.sl-markdown-content tbody tr:nth-child(even) { background: var(--ops-panel); }
+.sl-markdown-content details {
+	padding: .85rem 1rem;
+	border: 1px solid var(--ops-line);
+	border-radius: .6rem;
+	background: var(--ops-panel);
+}
+.sl-markdown-content details[open] { border-inline-start: 3px solid var(--sl-color-text-accent); }
+.sl-markdown-content summary { font-weight: 600; cursor: pointer; }
+.sl-markdown-content :not(pre) > code { border-radius: .3rem; }
+:focus-visible { outline: 2px solid var(--sl-color-text-accent); outline-offset: 4px; }

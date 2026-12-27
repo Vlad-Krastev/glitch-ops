@@ -1,0 +1,32 @@
+---
+interface Props {
+	id: string;
+	title: string;
+	description: string;
+	link: string;
+}
+
+// Stable subject IDs keep the artwork independent of copy, link targets and sort order.
+const artwork: Record<string, { tone: string; path: string }> = {
+	cloud: { tone: 'blue', path: 'M6 19a5 5 0 0 1-1-9.9 7 7 0 0 1 13.7 1.3A4.3 4.3 0 0 1 18 19Z' },
+	containers: { tone: 'violet', path: 'M12 2 21 7v10l-9 5-9-5V7Z M3 7l9 5 9-5M12 12v10m-4.5-17L17 9.5' },
+	iac: { tone: 'purple', path: 'M3 3l5 3v6l-5-3ZM10 7l5 3v6l-5-3ZM17 10l5-3v6l-5 3ZM10 15l5 3v5l-5-3Z' },
+	services: { tone: 'mint', path: 'M3 3h18v7H3ZM3 14h18v7H3ZM6 6.5h2m-2 11h2' },
+	foundation: { tone: 'aqua', path: 'M2 7l10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5' },
+	apps: { tone: 'amber', path: 'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z' },
+	procedures: { tone: 'mint', path: 'M8 3H4v18h16V3h-4M8 2h8v4H8ZM8 13l3 3 5-6' },
+	lookup: { tone: 'blue', path: 'M3 4h18v16H3ZM7 9l3 3-3 3m6 0h4' },
+	curriculum: { tone: 'violet', path: 'M2 8l10-5 10 5-10 5ZM6 10v7q6 5 12 0v-7m4-2v8' },
+	interviews: { tone: 'amber', path: 'M3 4h18v13H9l-6 4ZM7 9h10M7 13h6' },
+};
+const { id, title, description, link } = Astro.props;
+const icon = Object.hasOwn(artwork, id) ? artwork[id] : artwork.lookup;
+---
+
+<a class="ops-topic" href={link} data-tone={icon.tone}>
+	<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+		<path d={icon.path} />
+	</svg>
+	<strong>{title}</strong>
+	<span>{description}</span>
+</a>

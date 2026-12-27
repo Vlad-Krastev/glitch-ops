@@ -34,6 +34,16 @@ if (!existsSync(source)) {
 }
 
 cpSync(source, target, { recursive: true });
+// Apply layout only to the synced homepage. The placeholder and older MDX homepage
+// already have their own rendering paths.
+const home = join(target, 'index.md');
+if (existsSync(home)) {
+	const markdown = readFileSync(home, 'utf8');
+	const header = markdown.match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1] ?? '';
+	if (/^directory:/m.test(header) && !/^template:/m.test(header)) {
+		writeFileSync(home, markdown.replace(/^---(\r?\n)/, '---$1template: splash$1'));
+	}
+}
 // No file names: page paths and titles must not appear in public CI logs.
 console.log('content: synced from content repo');
 
