@@ -3,24 +3,26 @@ export function isDirectoryEntry(href, followingText) {
 	return /^\/(?!\/)/.test(href) && /^\s*\n\s*\S/.test(followingText);
 }
 
-// Only simple troubleshooting records read naturally one row at a time.
-export function isDiagnosticTable(headers, rows) {
+// Stack troubleshooting records and linked task directories, but keep comparisons side by side.
+export function isRecordTable(headers, rows) {
+	const taskDirectory = /^tasks?$/i.test(headers[0]) &&
+		rows.every(row => row.querySelector('td a[href]'));
 	return headers.length >= 2 && headers.length <= 3 &&
-		/^symptoms?$/i.test(headers[0]) && headers.every(Boolean) &&
+		(taskDirectory || /^symptoms?$/i.test(headers[0])) && headers.every(Boolean) &&
 		rows.length > 0 && rows.every(({ cells }) =>
 			cells.length === headers.length &&
 			Array.from(cells).every(cell => cell.colSpan === 1 && cell.rowSpan === 1 && cell.tagName === 'TD')
 		);
 }
 
-function labelDiagnostics(table) {
+function labelRecords(table) {
 	if (table.tHead?.rows.length !== 1 || table.tBodies.length !== 1 || table.tFoot || table.caption) return;
 	const columns = Array.from(table.tHead.rows[0].cells);
 	if (columns.some(cell => cell.tagName !== 'TH' || cell.colSpan !== 1 || cell.rowSpan !== 1)) return;
 	const headers = columns.map(cell => cell.textContent.trim());
 	const body = table.tBodies[0];
 	const rows = Array.from(body.rows);
-	if (!isDiagnosticTable(headers, rows)) return;
+	if (!isRecordTable(headers, rows)) return;
 
 	// Preserve the table hierarchy when mobile CSS changes display to block.
 	table.classList.add('ops-records');
@@ -45,13 +47,16 @@ function labelDiagnostics(table) {
 	}
 }
 
+let tableNumber = 0;
+
 function prepareTable(table, observer) {
-	labelDiagnostics(table);
+	labelRecords(table);
 	const frame = document.createElement('div');
 	frame.className = 'ops-table';
 	const hint = document.createElement('div');
 	hint.className = 'ops-scroll-hint';
-	hint.textContent = '↔  Scroll horizontally for more columns';
+	hint.id = 'ops-scroll-' + ++tableNumber;
+	hint.textContent = 'Scroll horizontally for more columns';
 	hint.hidden = true;
 	table.before(frame);
 	frame.append(hint, table);
@@ -78,12 +83,32 @@ function prepareCode(pre, observer) {
 	observer.observe(pre);
 }
 
+export function updateTableOverflow(table, overflowing) {
+	const hint = table.previousElementSibling;
+	if (hint.hidden === !overflowing) return;
+	hint.hidden = !overflowing;
+	const descriptions = (table.getAttribute('aria-describedby') || '').split(/\s+/).filter(Boolean);
+	if (overflowing) {
+		if (!table.hasAttribute('tabindex')) {
+			table.tabIndex = 0;
+			table.dataset.opsFocusable = '';
+		}
+		table.setAttribute('aria-describedby', [...descriptions, hint.id].join(' '));
+	} else {
+		if ('opsFocusable' in table.dataset) {
+			table.removeAttribute('tabindex');
+			delete table.dataset.opsFocusable;
+		}
+		const remaining = descriptions.filter(id => id !== hint.id);
+		if (remaining.length) table.setAttribute('aria-describedby', remaining.join(' '));
+		else table.removeAttribute('aria-describedby');
+	}
+}
+
 function updateOverflow({ target }) {
 	const overflowing = target.scrollWidth > target.clientWidth + 1;
 	if (target.tagName === 'TABLE') {
-		target.previousElementSibling.hidden = !overflowing;
-		if (overflowing) target.tabIndex = 0;
-		else target.removeAttribute('tabindex');
+		updateTableOverflow(target, overflowing);
 	} else {
 		const button = target.parentElement.querySelector('.ops-wrap');
 		button.hidden = !overflowing && !target.classList.contains('wrap');

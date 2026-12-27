@@ -27,8 +27,9 @@ export function connectControls(dialog, size, target) {
 		surface.style.setProperty('--diagram-height', size.height * scale + 'px');
 		canvas.scrollTo(offset.x, offset.y);
 		output.value = Math.round(scale * 100) + '%';
-		zoomOut.disabled = scale <= limits.min;
-		zoomIn.disabled = scale >= limits.max;
+		// Native disabled moves focus out of the dialog when a focused button reaches its limit.
+		zoomOut.ariaDisabled = String(scale <= limits.min);
+		zoomIn.ariaDisabled = String(scale >= limits.max);
 		canvas.classList.toggle('can-pan', scale > limits.fit);
 	}
 
@@ -50,8 +51,12 @@ export function connectControls(dialog, size, target) {
 
 	function command(action) {
 		switch (action) {
-			case 'in': zoom(view.scale * 1.25); break;
-			case 'out': zoom(view.scale / 1.25); break;
+			case 'in':
+				if (zoomIn.ariaDisabled !== 'true') zoom(view.scale * 1.25);
+				break;
+			case 'out':
+				if (zoomOut.ariaDisabled !== 'true') zoom(view.scale / 1.25);
+				break;
 			case 'actual': zoom(1); break;
 			case 'fit': zoom('fit'); break;
 		}
@@ -63,6 +68,12 @@ export function connectControls(dialog, size, target) {
 	const keys = new Map([['+', 'in'], ['=', 'in'], ['-', 'out'], ['0', 'fit'], ['1', 'actual']]);
 	const steps = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
 	dialog.addEventListener('keydown', event => {
+		// Starlight's window shortcut would stack a second modal over this one.
+		if ((event.ctrlKey || event.metaKey) && event.key === 'k') {
+			event.stopPropagation();
+			event.preventDefault();
+			return;
+		}
 		if (event.altKey || event.ctrlKey || event.metaKey) return;
 		const step = steps[event.key];
 		if (keys.has(event.key)) command(keys.get(event.key));

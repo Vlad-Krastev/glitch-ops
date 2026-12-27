@@ -21,11 +21,13 @@ const { hero, title, directory } = entry.data;
 			</div>
 		</div>
 		<nav class="ops-directory" aria-label={directory.navigationLabel}>
-			{directory.groups.map(({ heading, topics }) => (
+			{directory.groups.map(({ heading, topics }, groupIndex) => (
 				<section>
 					<h2>{heading}</h2>
 					<div class="ops-topics">
-						{topics.map((topic) => <TopicCard {...topic} />)}
+						{topics.map((topic, index) => (
+							<TopicCard {...topic} descriptionId={`ops-topic-${groupIndex}-${index}`} />
+						))}
 					</div>
 				</section>
 			))}

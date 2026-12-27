@@ -32,8 +32,11 @@ function enableFullscreen(dialog) {
 		dialog.close();
 	});
 	if (!document.fullscreenEnabled || !frame.requestFullscreen) return;
+	const status = dialog.querySelector('.ops-screen-status');
+	dialog.addEventListener('close', () => { status.textContent = ''; });
 	toggle.hidden = false;
 	document.addEventListener('fullscreenchange', () => {
+		status.textContent = '';
 		const full = document.fullscreenElement === frame;
 		toggle.title = full ? 'Exit full screen' : 'Full screen';
 		toggle.setAttribute('aria-label', toggle.title);
@@ -44,8 +47,9 @@ function enableFullscreen(dialog) {
 			if (document.fullscreenElement === frame) await document.exitFullscreen();
 			else await frame.requestFullscreen();
 		} catch {
-			// The viewport-sized dialog still works if browser policy denies fullscreen.
-			toggle.hidden = true;
+			if (dialog.open) status.textContent = document.fullscreenElement === frame
+				? 'Press Esc to exit full screen.'
+				: 'Full screen unavailable. The diagram still fills this tab.';
 		}
 	});
 }

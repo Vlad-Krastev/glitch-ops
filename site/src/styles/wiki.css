@@ -67,11 +67,30 @@
 	height: 1.7rem;
 	background: url('/favicon.svg') center / contain no-repeat;
 }
-.header { border-bottom: 1px solid var(--ops-line); }
+header.header { border-bottom: 1px solid var(--ops-line); }
+.site-title:focus-visible { outline-offset: 2px; }
 site-search button[data-open-modal] {
 	background: var(--sl-color-black);
 	border: 1px solid var(--ops-line);
 	border-radius: .6rem;
+}
+site-search #starlight__search .pagefind-ui__search-input::placeholder {
+	color: var(--sl-color-gray-3);
+	opacity: 1;
+}
+@media (width < 50rem) {
+	:root {
+		--sl-menu-button-size: 2.75rem;
+		--sl-nav-gap: .5rem;
+	}
+	.sl-menu-button { padding: .8rem; }
+	site-search button[data-open-modal] {
+		width: 2.75rem;
+		height: 2.75rem;
+		justify-content: center;
+	}
+	header.header :focus-visible,
+	.sl-menu-button:focus-visible { outline-offset: 2px; }
 }
 .sidebar-content a[aria-current='page'] {
 	background: var(--sl-color-accent-low);
