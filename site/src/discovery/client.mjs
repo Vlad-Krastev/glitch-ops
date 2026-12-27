@@ -72,6 +72,8 @@ function attachSearch(panel, catalog, show, getDefaultMode) {
 		}
 		panel.hidden = Boolean(input?.value.trim());
 		for (const link of container.querySelectorAll('.pagefind-ui__result-link')) {
+			// Pagefind owns the connector on nested section links.
+			if (link.closest('.pagefind-ui__result-nested')) continue;
 			const section = catalog.get(pagePath(link.pathname))?.section;
 			if (section) link.dataset.section = section;
 			else delete link.dataset.section;
@@ -85,10 +87,13 @@ function attachSearch(panel, catalog, show, getDefaultMode) {
 		show(getDefaultMode());
 	});
 	saved.addEventListener('click', () => {
-		openSaved = true;
-		show('saved');
-		trigger.click();
-		sync();
+		// Let the outside click finish before Starlight starts listening for dismissal.
+		requestAnimationFrame(() => {
+			openSaved = true;
+			show('saved');
+			trigger.click();
+			sync();
+		});
 	});
 	saved.hidden = false;
 	sync();

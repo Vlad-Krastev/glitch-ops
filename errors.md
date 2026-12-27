@@ -42,3 +42,13 @@ login now sets `prompt: 'select_account'`.
 Cloned the active version (`versions:clone`, finalize) and released the clone → CDN purged, `/`
 returns 302 to login. Permanent: infra creates a new Hosting version + release whenever the image
 changes (`terraform_data.deploy` → `replace_triggered_by`), so every deploy purges the CDN.
+
+## ERR-005 - Search integration in GO-03
+- **Date:** 2026-12-27
+- **Tried:** forwarding the Saved click synchronously and adding section labels to all result links.
+- **Result:** the dialog closed immediately on dev. Nested Pagefind links already used an
+  absolutely positioned pseudo-element for their connector, so labels appeared in the margin.
+
+### Resolution
+Open search after the outer click finishes. Label each top-level result once and leave nested
+links to Pagefind. Check the header shortcut and a search with multiple sections on dev.
