@@ -39,8 +39,9 @@ export function filterPages(pages, query) {
 	const words = terms(query);
 	if (!words.length) return [];
 	return pages.filter(page => {
-		const text = (page.title + ' ' + page.section).toLowerCase();
-		return words.every(word => text.includes(word));
+		const tokens = terms(page.title + ' ' + page.section);
+		if (words.length === 1) return tokens.some(token => token.includes(words[0]));
+		return words.every(word => tokens.some(token => token.startsWith(word)));
 	}).sort((a, b) => Number(b.title.toLowerCase().startsWith(words[0])) -
 		Number(a.title.toLowerCase().startsWith(words[0])));
 }

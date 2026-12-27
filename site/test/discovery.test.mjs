@@ -44,6 +44,13 @@ test('distinguishes identical titles by section and matches multiple terms', () 
 	assert.deepEqual(filterPages(pages, 'absent'), []);
 });
 
+test('a topic name cannot also match a second keyword buried in its middle', () => {
+	const catalog = navigation([group('Planet', link('/planet/', 'Overview'),
+		link('/planet/intro/', 'Introduction'), link('/planet/network/', 'Network design'))]);
+	assert.deepEqual(paths(filterPages(catalog, 'planet net')), ['/planet/network/']);
+	assert.deepEqual(paths(filterPages(catalog, 'work')), ['/planet/network/']);
+});
+
 test('related links favor referenced pages, limit to three, and de-prioritize pagination neighbors', () => {
 	const body = '[Other](/manuals/other#intro) [self](/lab/widgets/start/) [overview](/lab/)';
 	assert.deepEqual(paths(relatedPages(pages, body, {next: {href: '/lab/widgets/prepare'}})),
